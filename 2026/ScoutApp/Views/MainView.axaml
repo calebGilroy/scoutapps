@@ -17,19 +17,6 @@
     <UserControl.Resources>
         <cvt:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
         <cvt:EnumMemberValueConverter x:Key="EnumMemberValueConverter" />
-
-        <SolidColorBrush x:Key="black" Color="#000000" />
-        <SolidColorBrush x:Key="text" Color="#FFFFFF" />
-        <SolidColorBrush x:Key="background" Color="#3D3D3D" />
-        <SolidColorBrush x:Key="accent" Color="#F36716" />
-        <SolidColorBrush x:Key="lightgrey" Color="#C2C4C3" />
-        <SolidColorBrush x:Key="offwhite" Color="#D1CAC3" />
-        <SolidColorBrush x:Key="darkgrey" Color="#4D4D4D" />
-        <SolidColorBrush x:Key="orange" Color="#FF5722" />
-        <SolidColorBrush x:Key="thirdbutton" Color="#DED6CE" />
-        <SolidColorBrush x:Key="secondary" Color="#0D6EFD" />
-        <SolidColorBrush x:Key="error" Color="#F2110C" />
-        <SolidColorBrush x:Key="green" Color="#1FA659" />
     </UserControl.Resources>
 
     <UserControl.Styles>
