@@ -2,33 +2,33 @@
     x:Class="ScoutApp.Views.PostMatchView"
     xmlns="https://github.com/avaloniaui"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:cvt="using:ScoutApp.Converter"
     xmlns:vm="using:ScoutApp.ViewModels"
     x:DataType="vm:PostMatchViewModel">
 
-    <UserControl.Resources>
-        <cvt:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
-        <cvt:EnumMemberValueConverter x:Key="EnumMemberValueConverter" />
-    </UserControl.Resources>
-
-    <ScrollViewer VerticalScrollBarVisibility="Hidden">
+    <Border
+        Margin="0,32,0,0"
+        Padding="0,32"
+        Background="{StaticResource offwhite}"
+        CornerRadius="64,64,0,0">
 
         <StackPanel HorizontalAlignment="Center" Orientation="Vertical">
 
             <Button
                 HorizontalAlignment="Center"
                 HorizontalContentAlignment="Center"
-                Background="{StaticResource darkgrey}"
+                Background="{StaticResource secondary}"
                 Command="{Binding ToggleSummaryCommand}"
                 Content="SUMMARY"
                 FontSize="{Binding TextSize}"
                 FontWeight="Bold"
-                Foreground="{StaticResource accent}" />
+                Foreground="{StaticResource orange}" />
+
             <TextBlock
                 Margin="0,10,0,0"
                 FontSize="{Binding TextSize}"
                 IsVisible="{Binding ShowSummary}"
                 Text="{Binding Summary}" />
+
             <TextBlock
                 Margin="0,32,0,0"
                 HorizontalAlignment="Center"
@@ -37,26 +37,28 @@
                 Foreground="{StaticResource error}"
                 IsVisible="{Binding MissingFields, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                 Text="{Binding MissingFields}" />
+
             <Image
                 Width="500"
                 Height="500"
                 Margin="0,32,0,0"
                 Source="{Binding QRCode1}"
                 Stretch="Fill" />
+
             <Button
                 Width="500"
                 Margin="0,32,0,0"
                 HorizontalAlignment="Center"
                 HorizontalContentAlignment="Center"
-                Background="{StaticResource darkgrey}"
+                Background="{StaticResource orange}"
                 Command="{Binding NextMatchCommand}"
                 Content="NEXT MATCH"
                 FontSize="{Binding HeadingsTextSize}"
                 FontWeight="Bold"
-                Foreground="{StaticResource accent}" />
+                Foreground="{StaticResource text}" />
 
         </StackPanel>
 
-    </ScrollViewer>
+    </Border>
 
 </UserControl>

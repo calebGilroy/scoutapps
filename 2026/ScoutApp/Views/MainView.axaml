@@ -20,12 +20,18 @@
     </UserControl.Resources>
 
     <UserControl.Styles>
-        <Style Selector="Button.heading">
-            <Setter Property="Foreground" Value="{StaticResource accent}" />
-            <Setter Property="Background" Value="{StaticResource darkgrey}" />
+        <Style Selector="NumericUpDown /template/ ButtonSpinner">
+            <Setter Property="Theme" Value="{DynamicResource SplitLRButtonSpinnerTheme}" />
         </Style>
-        <Style Selector="Button.active">
-            <Setter Property="Background" Value="{StaticResource secondary}" />
+        <Style Selector="Button.heading">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="FontSize" Value="24" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource orange}" />
+            <Setter Property="Background" Value="{StaticResource headingblue}" />
+        </Style>
+        <Style Selector="Button.heading.active">
+            <Setter Property="Background" Value="{StaticResource orange}" />
             <Setter Property="Foreground" Value="{StaticResource text}" />
         </Style>
     </UserControl.Styles>
@@ -36,108 +42,114 @@
             HorizontalAlignment="Left"
             VerticalAlignment="Stretch"
             Background="{StaticResource background}"
-            ColumnDefinitions="*,*"
-            RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+            ColumnDefinitions="*"
+            RowDefinitions="Auto,*">
 
-            <TextBlock
+            <Border
                 Grid.Row="0"
-                Grid.Column="0"
-                Margin="14,0,0,0"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Foreground="{StaticResource accent}"
-                Text="{Binding PreMatchVM.MatchNumber, StringFormat='Match {0}'}" />
-
-            <TextBlock
-                Grid.Row="0"
-                Grid.Column="1"
-                Margin="0,0,14,0"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Top"
-                Foreground="{StaticResource accent}"
-                Text="{Binding PreMatchVM.TeamNumber, StringFormat='Team {0}'}" />
-
-            <!--  Heading Buttons  -->
-            <StackPanel
-                Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                Margin="14,0"
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="14">
+                Padding="0,0,0,16"
+                Background="{StaticResource secondary}">
 
-                <Button
-                    Classes="heading"
-                    Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.PreMatch}}"
-                    Command="{Binding HeadingButtonCommand}"
-                    CommandParameter="{x:Static vm:HeadingButtons.PreMatch}"
-                    Content="PRE MATCH"
-                    FontSize="{Binding HeadingsTextSize}"
-                    FontWeight="Bold" />
-                <Button
-                    Classes="heading"
-                    Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.Auto}}"
-                    Command="{Binding HeadingButtonCommand}"
-                    CommandParameter="{x:Static vm:HeadingButtons.Auto}"
-                    Content="AUTO"
-                    FontSize="{Binding HeadingsTextSize}"
-                    FontWeight="Bold" />
-                <Button
-                    Classes="heading"
-                    Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.TeleOp}}"
-                    Command="{Binding HeadingButtonCommand}"
-                    CommandParameter="{x:Static vm:HeadingButtons.TeleOp}"
-                    Content="TELEOP"
-                    FontSize="{Binding HeadingsTextSize}"
-                    FontWeight="Bold" />
-                <Button
-                    Classes="heading"
-                    Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.PostMatch}}"
-                    Command="{Binding HeadingButtonCommand}"
-                    CommandParameter="{x:Static vm:HeadingButtons.PostMatch}"
-                    Content="POST MATCH"
-                    FontSize="{Binding HeadingsTextSize}"
-                    FontWeight="Bold" />
+                <Grid
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto">
 
-            </StackPanel>
+                    <TextBlock
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Margin="14,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Top"
+                        Foreground="{StaticResource orange}"
+                        Text="{Binding PreMatchVM.MatchNumber, StringFormat='Match {0}'}" />
+
+                    <TextBlock
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="0,0,14,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Foreground="{StaticResource orange}"
+                        Text="{Binding PreMatchVM.TeamNumber, StringFormat='Team {0}'}" />
+
+                    <!--  Heading Buttons  -->
+                    <StackPanel
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Margin="14,0"
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="14">
+
+                        <Button
+                            Classes="heading"
+                            Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.PreMatch}}"
+                            Command="{Binding HeadingButtonCommand}"
+                            CommandParameter="{x:Static vm:HeadingButtons.PreMatch}"
+                            Content="PRE MATCH" />
+                        <Button
+                            Classes="heading"
+                            Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.Auto}}"
+                            Command="{Binding HeadingButtonCommand}"
+                            CommandParameter="{x:Static vm:HeadingButtons.Auto}"
+                            Content="AUTO" />
+                        <Button
+                            Classes="heading"
+                            Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.TeleOp}}"
+                            Command="{Binding HeadingButtonCommand}"
+                            CommandParameter="{x:Static vm:HeadingButtons.TeleOp}"
+                            Content="TELEOP" />
+                        <Button
+                            Classes="heading"
+                            Classes.active="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.PostMatch}}"
+                            Command="{Binding HeadingButtonCommand}"
+                            CommandParameter="{x:Static vm:HeadingButtons.PostMatch}"
+                            Content="POST MATCH" />
+
+                    </StackPanel>
+
+                </Grid>
+
+            </Border>
 
             <!--  Pre-Match  -->
             <UserControl
-                Grid.Row="2"
+                Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                Margin="0,32"
+                Margin="0,96,0,0"
                 IsVisible="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.PreMatch}}">
                 <local:PreMatchView DataContext="{Binding PreMatchVM}" />
             </UserControl>
 
             <!--  Auto  -->
             <UserControl
-                Grid.Row="3"
+                Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                Margin="0,32"
                 IsVisible="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.Auto}}">
                 <local:AutoView DataContext="{Binding AutoVM}" />
             </UserControl>
 
             <!--  Teleop  -->
             <UserControl
-                Grid.Row="4"
+                Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                Margin="0,32"
                 IsVisible="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.TeleOp}}">
                 <local:TeleopView DataContext="{Binding TeleopVM}" />
             </UserControl>
 
             <!--  Post-Match  -->
             <UserControl
-                Grid.Row="5"
+                Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
-                Margin="0,32"
                 IsVisible="{Binding SelectedHeadingButton, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter={x:Static vm:HeadingButtons.PostMatch}}">
                 <local:PostMatchView DataContext="{Binding PostMatchVM}" />
             </UserControl>

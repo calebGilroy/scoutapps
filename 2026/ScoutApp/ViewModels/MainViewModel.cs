@@ -101,9 +101,5 @@ namespace ScoutApp.ViewModels
 
         [ObservableProperty]
         public int _TextSize = 20;
-
-        [ObservableProperty]
-        public int _HeadingsTextSize = 24;
-
     }
 }

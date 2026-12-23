@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <ControlTheme x:Key="SplitButtonSpinnerTheme" TargetType="ButtonSpinner">
+
+    <ControlTheme x:Key="SplitLRButtonSpinnerTheme" TargetType="ButtonSpinner">
         <Setter Property="Template">
             <ControlTemplate>
                 <StackPanel Orientation="Horizontal" Spacing="15">
@@ -10,12 +11,12 @@
                         Padding="0"
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
-                        Background="{StaticResource darkgrey}"
+                        Background="{StaticResource secondary}"
                         Content="+"
+                        CornerRadius="4"
                         FontSize="25"
                         FontWeight="Bold"
-                        Foreground="{StaticResource accent}" />
-
+                        Foreground="{StaticResource orange}" />
                     <ContentPresenter
                         Width="64"
                         Padding="{TemplateBinding Padding}"
@@ -24,9 +25,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         Content="{TemplateBinding Content}"
                         ContentTemplate="{TemplateBinding ContentTemplate}"
-                        CornerRadius="{TemplateBinding CornerRadius}"
-                        TextAlignment="Center" />
-
+                        CornerRadius="{TemplateBinding CornerRadius}" />
                     <RepeatButton
                         Name="PART_DecreaseButton"
                         Width="32"
@@ -34,13 +33,31 @@
                         Padding="0"
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
-                        Background="{StaticResource darkgrey}"
+                        Background="{StaticResource secondary}"
                         Content="-"
+                        CornerRadius="4"
                         FontSize="25"
                         FontWeight="Bold"
-                        Foreground="{StaticResource accent}" />
+                        Foreground="{StaticResource orange}" />
                 </StackPanel>
             </ControlTemplate>
         </Setter>
     </ControlTheme>
+
+    <ControlTheme
+        x:Key="FuelButton"
+        BasedOn="{StaticResource {x:Type RepeatButton}}"
+        TargetType="RepeatButton">
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Width" Value="225" />
+        <Setter Property="Height" Value="225" />
+        <Setter Property="Background" Value="{StaticResource secondary}" />
+        <Setter Property="Foreground" Value="{StaticResource orange}" />
+        <Setter Property="FontSize" Value="40" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Delay" Value="150" />
+        <Setter Property="Interval" Value="75" />
+    </ControlTheme>
+
 </ResourceDictionary>
