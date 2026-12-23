@@ -7,186 +7,177 @@
     x:DataType="vm:AutoViewModel">
 
     <UserControl.Resources>
+        <cvt:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
         <cvt:EnumMemberValueConverter x:Key="EnumMemberValueConverter" />
     </UserControl.Resources>
 
-    <Border
-        Margin="0,32,0,0"
-        Padding="0,32"
-        Background="{StaticResource offwhite}"
-        CornerRadius="64,64,0,0">
+    <ScrollViewer VerticalScrollBarVisibility="Hidden">
 
-        <StackPanel
-            HorizontalAlignment="Center"
-            Orientation="Vertical"
-            Spacing="32">
+        <Border
+            Margin="0,32,0,0"
+            Padding="0,32"
+            Background="{StaticResource tertiary}"
+            CornerRadius="64,64,0,0">
 
             <StackPanel
                 HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="STARTING POSITION:" />
-                <ComboBox Width="225" SelectedItem="{Binding StartingPosition, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                    <ComboBox.Items>
-                        <x:Static Member="vm:AutoStartingPosition.LeftTrench" />
-                        <x:Static Member="vm:AutoStartingPosition.LeftBump" />
-                        <x:Static Member="vm:AutoStartingPosition.Center" />
-                        <x:Static Member="vm:AutoStartingPosition.RightBump" />
-                        <x:Static Member="vm:AutoStartingPosition.RightTrench" />
-                    </ComboBox.Items>
-                </ComboBox>
-            </StackPanel>
+                Orientation="Vertical"
+                Spacing="32">
 
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="AUTO MOVE:" />
-                <CheckBox
-                    Height="32"
+                <StackPanel
                     HorizontalAlignment="Center"
-                    VerticalAlignment="Top"
-                    IsChecked="{Binding AutoMove}" />
-            </StackPanel>
-
-            <!--  FUEL  -->
-            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
-
-                <StackPanel Orientation="Vertical" Spacing="10">
-                    <RepeatButton
-                        Command="{Binding AutoMissedUpCommand}"
-                        Content="+"
-                        Theme="{StaticResource FuelButton}" />
+                    Orientation="Horizontal"
+                    Spacing="20">
                     <TextBlock
-                        HorizontalAlignment="Center"
-                        FontSize="{Binding TextSize}"
-                        FontWeight="Bold"
-                        Text="{Binding AutoFuelMissed, StringFormat='MISSED: {0}'}" />
-                    <RepeatButton
-                        Command="{Binding AutoMissedDownCommand}"
-                        Content="-"
-                        Theme="{StaticResource FuelButton}" />
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="STARTING POSITION:" />
+                    <ComboBox Width="225" SelectedItem="{Binding StartingPosition, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.Items>
+                            <x:Static Member="vm:AutoStartingPosition.LeftTrench" />
+                            <x:Static Member="vm:AutoStartingPosition.LeftBump" />
+                            <x:Static Member="vm:AutoStartingPosition.Center" />
+                            <x:Static Member="vm:AutoStartingPosition.RightBump" />
+                            <x:Static Member="vm:AutoStartingPosition.RightTrench" />
+                        </ComboBox.Items>
+                    </ComboBox>
                 </StackPanel>
 
-                <TextBlock
-                    Margin="32,0"
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="FUEL" />
-
-                <StackPanel Orientation="Vertical" Spacing="10">
-                    <RepeatButton
-                        Command="{Binding AutoScoredUpCommand}"
-                        Content="+"
-                        Theme="{StaticResource FuelButton}" />
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
                     <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="AUTO MOVE:" />
+                    <CheckBox
+                        Height="32"
                         HorizontalAlignment="Center"
+                        VerticalAlignment="Top"
+                        IsChecked="{Binding AutoMove}" />
+                </StackPanel>
+
+                <!--  FUEL  -->
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+
+                    <StackPanel Orientation="Vertical" Spacing="10">
+                        <RepeatButton
+                            Command="{Binding AutoMissedUpCommand}"
+                            Content="+"
+                            Theme="{StaticResource FuelButton}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Theme="{StaticResource TextBlockTheme}"
+                            Text="{Binding AutoFuelMissed, StringFormat='MISSED: {0}'}" />
+                        <RepeatButton
+                            Command="{Binding AutoMissedDownCommand}"
+                            Content="-"
+                            Theme="{StaticResource FuelButton}" />
+                    </StackPanel>
+
+                    <TextBlock
+                        Margin="32,0"
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="FUEL" />
+
+                    <StackPanel Orientation="Vertical" Spacing="10">
+                        <RepeatButton
+                            Command="{Binding AutoScoredUpCommand}"
+                            Content="+"
+                            Theme="{StaticResource FuelButton}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Theme="{StaticResource TextBlockTheme}"
+                            Text="{Binding AutoFuelScored, StringFormat='SCORED: {0}'}" />
+                        <RepeatButton
+                            Command="{Binding AutoScoredDownCommand}"
+                            Content="-"
+                            Theme="{StaticResource FuelButton}" />
+                    </StackPanel>
+
+                </StackPanel>
+
+                <!--  OBSTACLES  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="OBSTACLES USED:" />
+
+                    <CheckBox
+                        Content="Bump"
                         FontSize="{Binding TextSize}"
-                        FontWeight="Bold"
-                        Text="{Binding AutoFuelScored, StringFormat='SCORED: {0}'}" />
-                    <RepeatButton
-                        Command="{Binding AutoScoredDownCommand}"
-                        Content="-"
-                        Theme="{StaticResource FuelButton}" />
+                        IsChecked="{Binding AutoBump}" />
+
+                    <CheckBox
+                        Content="Trench"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding AutoTrench}" />
+
+                </StackPanel>
+
+                <!--  INTAKE  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="INTAKE FROM:" />
+
+                    <CheckBox
+                        Content="Depot"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding AutoIntakeDepot}" />
+
+                    <CheckBox
+                        Content="Outpost"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding AutoIntakeOutpost}" />
+
+                    <CheckBox
+                        Content="Neutral Zone"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding AutoIntakeNeutralZone}" />
+
+                </StackPanel>
+
+                <!--  CLIMB  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="AUTO CLIMB:" />
+                    <ComboBox Width="225" SelectedItem="{Binding AutoClimb, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.Items>
+                            <x:Static Member="vm:Climb2026.Level1" />
+                            <x:Static Member="vm:Climb2026.Failed" />
+                            <x:Static Member="vm:Climb2026.DidNotAttempt" />
+                        </ComboBox.Items>
+                    </ComboBox>
+
                 </StackPanel>
 
             </StackPanel>
 
-            <!--  OBSTACLES  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
+        </Border>
 
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="OBSTACLES USED:" />
-
-                <CheckBox
-                    Content="Bump"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding AutoBump}" />
-
-                <CheckBox
-                    Content="Trench"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding AutoTrench}" />
-
-            </StackPanel>
-
-            <!--  INTAKE  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="INTAKE FROM:" />
-
-                <CheckBox
-                    Content="Depot"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding AutoIntakeDepot}" />
-
-                <CheckBox
-                    Content="Outpost"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding AutoIntakeOutpost}" />
-
-                <CheckBox
-                    Content="Neutral Zone"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding AutoIntakeNeutralZone}" />
-
-            </StackPanel>
-
-            <!--  CLIMB  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="AUTO CLIMB:" />
-                <ComboBox Width="225" SelectedItem="{Binding AutoClimb, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                    <ComboBox.Items>
-                        <x:Static Member="vm:Climb2026.Level1" />
-                        <x:Static Member="vm:Climb2026.Failed" />
-                        <x:Static Member="vm:Climb2026.DidNotAttempt" />
-                    </ComboBox.Items>
-                </ComboBox>
-
-            </StackPanel>
-
-        </StackPanel>
-
-    </Border>
+    </ScrollViewer>
 
 </UserControl>

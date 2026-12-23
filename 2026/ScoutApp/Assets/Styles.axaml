@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    <!--  Split button theme for NumericUpDowns  -->
     <ControlTheme x:Key="SplitLRButtonSpinnerTheme" TargetType="ButtonSpinner">
         <Setter Property="Template">
             <ControlTemplate>
@@ -44,20 +45,29 @@
         </Setter>
     </ControlTheme>
 
+    <!--  Theme for fuel scoring/missing buttons  -->
     <ControlTheme
         x:Key="FuelButton"
         BasedOn="{StaticResource {x:Type RepeatButton}}"
         TargetType="RepeatButton">
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Width" Value="225" />
-        <Setter Property="Height" Value="225" />
+        <Setter Property="Width" Value="224" />
+        <Setter Property="Height" Value="224" />
         <Setter Property="Background" Value="{StaticResource secondary}" />
         <Setter Property="Foreground" Value="{StaticResource orange}" />
         <Setter Property="FontSize" Value="40" />
         <Setter Property="CornerRadius" Value="16" />
         <Setter Property="Delay" Value="150" />
         <Setter Property="Interval" Value="75" />
+    </ControlTheme>
+
+    <!--  Theme for TextBlocks  -->
+    <ControlTheme x:Key="TextBlockTheme" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource black}" />
     </ControlTheme>
 
 </ResourceDictionary>

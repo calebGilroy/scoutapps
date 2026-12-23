@@ -7,85 +7,83 @@
     x:DataType="vm:PreMatchViewModel">
 
     <UserControl.Resources>
+        <cvt:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
         <cvt:EnumMemberValueConverter x:Key="EnumMemberValueConverter" />
     </UserControl.Resources>
 
-    <Border
-        Margin="0,32,0,0"
-        Padding="0,32"
-        Background="{StaticResource offwhite}"
-        CornerRadius="64,64,0,0">
+    <ScrollViewer VerticalScrollBarVisibility="Hidden">
 
-        <StackPanel HorizontalAlignment="Center" Orientation="Vertical">
+        <Border
+            Margin="0,32,0,0"
+            Padding="0,32"
+            Background="{StaticResource tertiary}"
+            CornerRadius="64,64,0,0">
 
-            <TextBlock
-                HorizontalAlignment="Center"
-                FontSize="{Binding TextSize}"
-                FontWeight="Bold">
-                SCOUT NAME:
-            </TextBlock>
-            <ComboBox
-                Width="225"
-                Margin="0,10,0,50"
-                HorizontalAlignment="Center"
-                ItemsSource="{Binding ScoutNames}"
-                SelectedItem="{Binding ScoutName}" />
+            <StackPanel HorizontalAlignment="Center" Orientation="Vertical">
 
-            <TextBlock
-                HorizontalAlignment="Center"
-                FontSize="{Binding TextSize}"
-                FontWeight="Bold">
-                MATCH NUMBER:
-            </TextBlock>
-            <NumericUpDown
-                Margin="0,10,0,50"
-                HorizontalAlignment="Center"
-                FormatString="0"
-                Minimum="0"
-                TextAlignment="Center"
-                Value="{Binding MatchNumber}" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Text="SCOUT NAME:"
+                    Theme="{StaticResource TextBlockTheme}" />
+                <ComboBox
+                    Width="225"
+                    Margin="0,10,0,50"
+                    HorizontalAlignment="Center"
+                    ItemsSource="{Binding ScoutNames}"
+                    SelectedItem="{Binding ScoutName}" />
 
-            <TextBlock
-                HorizontalAlignment="Center"
-                FontSize="{Binding TextSize}"
-                FontWeight="Bold">
-                TEAM NUMBER:
-            </TextBlock>
-            <NumericUpDown
-                Margin="0,10,0,50"
-                HorizontalAlignment="Center"
-                FormatString="0"
-                Minimum="0"
-                TextAlignment="Center"
-                Value="{Binding TeamNumber}" />
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Text="MATCH NUMBER:"
+                    Theme="{StaticResource TextBlockTheme}" />
+                <NumericUpDown
+                    Margin="0,10,0,50"
+                    HorizontalAlignment="Center"
+                    FormatString="0"
+                    Minimum="0"
+                    TextAlignment="Center"
+                    Value="{Binding MatchNumber}" />
 
-            <TextBlock
-                HorizontalAlignment="Center"
-                FontSize="{Binding TextSize}"
-                FontWeight="Bold">
-                ALLIANCE POSITION:
-            </TextBlock>
-            <ComboBox
-                Width="225"
-                Margin="0,10,0,0"
-                SelectedItem="{Binding SelectedAlliancePosition, Mode=TwoWay}">
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-                <ComboBox.Items>
-                    <x:Static Member="vm:AlliancePosition.Red1" />
-                    <x:Static Member="vm:AlliancePosition.Red2" />
-                    <x:Static Member="vm:AlliancePosition.Red3" />
-                    <x:Static Member="vm:AlliancePosition.Blue1" />
-                    <x:Static Member="vm:AlliancePosition.Blue2" />
-                    <x:Static Member="vm:AlliancePosition.Blue3" />
-                </ComboBox.Items>
-            </ComboBox>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Text="TEAM NUMBER:"
+                    Theme="{StaticResource TextBlockTheme}" />
+                <NumericUpDown
+                    Margin="0,10,0,50"
+                    HorizontalAlignment="Center"
+                    FormatString="0"
+                    Minimum="0"
+                    TextAlignment="Center"
+                    Value="{Binding TeamNumber}" />
 
-        </StackPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    Text="ALLIANCE POSITION:"
+                    Theme="{StaticResource TextBlockTheme}" />
+                <ComboBox
+                    Width="225"
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    SelectedItem="{Binding SelectedAlliancePosition, Mode=TwoWay}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.Items>
+                        <x:Static Member="vm:AlliancePosition.Red1" />
+                        <x:Static Member="vm:AlliancePosition.Red2" />
+                        <x:Static Member="vm:AlliancePosition.Red3" />
+                        <x:Static Member="vm:AlliancePosition.Blue1" />
+                        <x:Static Member="vm:AlliancePosition.Blue2" />
+                        <x:Static Member="vm:AlliancePosition.Blue3" />
+                    </ComboBox.Items>
+                </ComboBox>
 
-    </Border>
+            </StackPanel>
+
+        </Border>
+
+    </ScrollViewer>
 
 </UserControl>

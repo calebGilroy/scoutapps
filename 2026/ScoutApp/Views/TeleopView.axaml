@@ -7,225 +7,214 @@
     x:DataType="vm:TeleopViewModel">
 
     <UserControl.Resources>
+        <cvt:EnumToBooleanConverter x:Key="EnumToBooleanConverter" />
         <cvt:EnumMemberValueConverter x:Key="EnumMemberValueConverter" />
     </UserControl.Resources>
 
-    <Border
-        Margin="0,32,0,0"
-        Padding="0,32"
-        Background="{StaticResource offwhite}"
-        CornerRadius="64,64,0,0">
+    <ScrollViewer VerticalScrollBarVisibility="Hidden">
 
-        <StackPanel
-            HorizontalAlignment="Center"
-            Orientation="Vertical"
-            Spacing="32">
+        <Border
+            Margin="0,32,0,0"
+            Padding="0,32"
+            Background="{StaticResource tertiary}"
+            CornerRadius="64,64,0,0">
 
-            <!--  FUEL  -->
-            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+            <StackPanel
+                HorizontalAlignment="Center"
+                Orientation="Vertical"
+                Spacing="32">
 
-                <StackPanel Orientation="Vertical" Spacing="10">
-                    <RepeatButton
-                        Command="{Binding TeleOpMissedUpCommand}"
-                        Content="+"
-                        Theme="{StaticResource FuelButton}" />
+                <!--  FUEL  -->
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+
+                    <StackPanel Orientation="Vertical" Spacing="10">
+                        <RepeatButton
+                            Command="{Binding TeleOpMissedUpCommand}"
+                            Content="+"
+                            Theme="{StaticResource FuelButton}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Theme="{StaticResource TextBlockTheme}"
+                            Text="{Binding TeleOpFuelMissed, StringFormat='MISSED: {0}'}" />
+                        <RepeatButton
+                            Command="{Binding TeleOpMissedDownCommand}"
+                            Content="-"
+                            Theme="{StaticResource FuelButton}" />
+                    </StackPanel>
+
                     <TextBlock
-                        HorizontalAlignment="Center"
-                        FontSize="{Binding TextSize}"
-                        FontWeight="Bold"
-                        Text="{Binding TeleOpFuelMissed, StringFormat='MISSED: {0}'}" />
-                    <RepeatButton
-                        Command="{Binding TeleOpMissedDownCommand}"
-                        Content="-"
-                        Theme="{StaticResource FuelButton}" />
+                        Margin="32,0"
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="FUEL" />
+
+                    <StackPanel Orientation="Vertical" Spacing="10">
+                        <RepeatButton
+                            Command="{Binding TeleOpScoredUpCommand}"
+                            Content="+"
+                            Theme="{StaticResource FuelButton}" />
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            Theme="{StaticResource TextBlockTheme}"
+                            Text="{Binding TeleOpFuelScored, StringFormat='SCORED: {0}'}" />
+                        <RepeatButton
+                            Command="{Binding TeleOpScoredDownCommand}"
+                            Content="-"
+                            Theme="{StaticResource FuelButton}" />
+                    </StackPanel>
+
                 </StackPanel>
 
-                <TextBlock
-                    Margin="32,0"
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="FUEL" />
+                <!--  OBSTACLES  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
 
-                <StackPanel Orientation="Vertical" Spacing="10">
-                    <RepeatButton
-                        Command="{Binding TeleOpScoredUpCommand}"
-                        Content="+"
-                        Theme="{StaticResource FuelButton}" />
                     <TextBlock
-                        HorizontalAlignment="Center"
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="OBSTACLES USED:" />
+
+                    <CheckBox
+                        Content="Bump"
                         FontSize="{Binding TextSize}"
-                        FontWeight="Bold"
-                        Text="{Binding TeleOpFuelScored, StringFormat='SCORED: {0}'}" />
-                    <RepeatButton
-                        Command="{Binding TeleOpScoredDownCommand}"
-                        Content="-"
-                        Theme="{StaticResource FuelButton}" />
+                        IsChecked="{Binding TeleOpBump}" />
+
+                    <CheckBox
+                        Content="Trench"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding TeleOpTrench}" />
+
+                </StackPanel>
+
+                <!--  INTAKE  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="INTAKE FROM:" />
+
+                    <CheckBox
+                        Content="Depot"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding TeleOpIntakeDepot}" />
+
+                    <CheckBox
+                        Content="Outpost"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding TeleOpIntakeOutpost}" />
+
+                    <CheckBox
+                        Content="Neutral Zone"
+                        FontSize="{Binding TextSize}"
+                        IsChecked="{Binding TeleOpIntakeNeutralZone}" />
+
+                </StackPanel>
+
+                <!--  CLIMB  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="CLIMB:" />
+                    <ComboBox Width="225" SelectedItem="{Binding TeleOpClimb, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.Items>
+                            <x:Static Member="vm:Climb2026.Level1" />
+                            <x:Static Member="vm:Climb2026.Level2" />
+                            <x:Static Member="vm:Climb2026.Level3" />
+                            <x:Static Member="vm:Climb2026.Failed" />
+                            <x:Static Member="vm:Climb2026.DidNotAttempt" />
+                        </ComboBox.Items>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        IsVisible="{Binding ShowClimbTimes}"
+                        Text="CLIMB TIME:" />
+                    <ComboBox
+                        Width="225"
+                        IsVisible="{Binding ShowClimbTimes}"
+                        SelectedItem="{Binding TeleOpClimbTime, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.Items>
+                            <x:Static Member="vm:ClimbTimes._0to10Seconds" />
+                            <x:Static Member="vm:ClimbTimes._10to20Seconds" />
+                            <x:Static Member="vm:ClimbTimes._20to30Seconds" />
+                            <x:Static Member="vm:ClimbTimes._30PlusSeconds" />
+                        </ComboBox.Items>
+                    </ComboBox>
+                </StackPanel>
+
+                <!--  BREAKDOWN  -->
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="20">
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="BREAKDOWN:" />
+                    <ComboBox Width="225" SelectedItem="{Binding Breakdown, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.Items>
+                            <x:Static Member="vm:Breakdown2026.None" />
+                            <x:Static Member="vm:Breakdown2026.Tipped" />
+                            <x:Static Member="vm:Breakdown2026.MechanicalFailure" />
+                            <x:Static Member="vm:Breakdown2026.ConnectionFailure" />
+                            <x:Static Member="vm:Breakdown2026.Disabled" />
+                            <x:Static Member="vm:Breakdown2026.BeachedOnFuel" />
+                            <x:Static Member="vm:Breakdown2026.StuckOnBump" />
+                        </ComboBox.Items>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    IsVisible="{Binding ShowBreakdownTimes}"
+                    Orientation="Horizontal"
+                    Spacing="20">
+                    <TextBlock
+                        Theme="{StaticResource TextBlockTheme}"
+                        Text="BREAKDOWN TIME:" />
+                    <ComboBox Width="225" SelectedItem="{Binding BreakdownTime, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                        <ComboBox.Items>
+                            <x:Static Member="vm:BreakdownTimes._0to15Seconds" />
+                            <x:Static Member="vm:BreakdownTimes._15to30Seconds" />
+                            <x:Static Member="vm:BreakdownTimes._30PlusSeconds" />
+                        </ComboBox.Items>
+                    </ComboBox>
                 </StackPanel>
 
             </StackPanel>
 
-            <!--  OBSTACLES  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
+        </Border>
 
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="OBSTACLES USED:" />
-
-                <CheckBox
-                    Content="Bump"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding TeleOpBump}" />
-
-                <CheckBox
-                    Content="Trench"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding TeleOpTrench}" />
-
-            </StackPanel>
-
-            <!--  INTAKE  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="INTAKE FROM:" />
-
-                <CheckBox
-                    Content="Depot"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding TeleOpIntakeDepot}" />
-
-                <CheckBox
-                    Content="Outpost"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding TeleOpIntakeOutpost}" />
-
-                <CheckBox
-                    Content="Neutral Zone"
-                    FontSize="{Binding TextSize}"
-                    IsChecked="{Binding TeleOpIntakeNeutralZone}" />
-
-            </StackPanel>
-
-            <!--  CLIMB  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="CLIMB:" />
-                <ComboBox Width="225" SelectedItem="{Binding TeleOpClimb, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                    <ComboBox.Items>
-                        <x:Static Member="vm:Climb2026.Level1" />
-                        <x:Static Member="vm:Climb2026.Level2" />
-                        <x:Static Member="vm:Climb2026.Level3" />
-                        <x:Static Member="vm:Climb2026.Failed" />
-                        <x:Static Member="vm:Climb2026.DidNotAttempt" />
-                    </ComboBox.Items>
-                </ComboBox>
-            </StackPanel>
-
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    IsVisible="{Binding ShowClimbTimes}"
-                    Text="CLIMB TIME:" />
-                <ComboBox
-                    Width="225"
-                    IsVisible="{Binding ShowClimbTimes}"
-                    SelectedItem="{Binding TeleOpClimbTime, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                    <ComboBox.Items>
-                        <x:Static Member="vm:ClimbTimes._0to10Seconds" />
-                        <x:Static Member="vm:ClimbTimes._10to20Seconds" />
-                        <x:Static Member="vm:ClimbTimes._20to30Seconds" />
-                        <x:Static Member="vm:ClimbTimes._30PlusSeconds" />
-                    </ComboBox.Items>
-                </ComboBox>
-            </StackPanel>
-
-            <!--  BREAKDOWN  -->
-            <StackPanel
-                HorizontalAlignment="Center"
-                Orientation="Horizontal"
-                Spacing="20">
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="BREAKDOWN:" />
-                <ComboBox Width="225" SelectedItem="{Binding Breakdown, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                    <ComboBox.Items>
-                        <x:Static Member="vm:Breakdown2026.None" />
-                        <x:Static Member="vm:Breakdown2026.Tipped" />
-                        <x:Static Member="vm:Breakdown2026.MechanicalFailure" />
-                        <x:Static Member="vm:Breakdown2026.ConnectionFailure" />
-                        <x:Static Member="vm:Breakdown2026.Disabled" />
-                        <x:Static Member="vm:Breakdown2026.BeachedOnFuel" />
-                        <x:Static Member="vm:Breakdown2026.StuckOnBump" />
-                    </ComboBox.Items>
-                </ComboBox>
-            </StackPanel>
-
-            <StackPanel
-                HorizontalAlignment="Center"
-                IsVisible="{Binding ShowBreakdownTimes}"
-                Orientation="Horizontal"
-                Spacing="20">
-                <TextBlock
-                    VerticalAlignment="Center"
-                    FontSize="{Binding TextSize}"
-                    FontWeight="Bold"
-                    Text="BREAKDOWN TIME:" />
-                <ComboBox Width="225" SelectedItem="{Binding BreakdownTime, Mode=TwoWay}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource EnumMemberValueConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                    <ComboBox.Items>
-                        <x:Static Member="vm:BreakdownTimes._0to15Seconds" />
-                        <x:Static Member="vm:BreakdownTimes._15to30Seconds" />
-                        <x:Static Member="vm:BreakdownTimes._30PlusSeconds" />
-                    </ComboBox.Items>
-                </ComboBox>
-            </StackPanel>
-
-        </StackPanel>
-
-    </Border>
+    </ScrollViewer>
 
 </UserControl>
