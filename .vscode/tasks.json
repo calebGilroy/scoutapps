@@ -8,6 +8,14 @@
             "windows": {
                 "command": ".\\dk.cmd"
             },
+            "osx": {
+                "options": {
+                    "env": {
+                        "DK_FACADE": "UPGRADE_NEVER",
+                        "PATH": "/usr/local/share/dotnet:${env:PATH}"
+                    }
+                }
+            },
             "options": {
                 "env": {
                     "DK_FACADE": "UPGRADE_NEVER"
