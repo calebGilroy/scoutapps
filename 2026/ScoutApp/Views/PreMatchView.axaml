@@ -11,6 +11,12 @@
         <cvt:EnumMemberValueConverter x:Key="EnumMemberValueConverter" />
     </UserControl.Resources>
 
+    <UserControl.Styles>
+        <Style Selector="NumericUpDown /template/ ButtonSpinner">
+            <Setter Property="Theme" Value="{DynamicResource SplitLRButtonSpinnerTheme}" />
+        </Style>
+    </UserControl.Styles>
+
     <ScrollViewer VerticalScrollBarVisibility="Hidden">
 
         <Border

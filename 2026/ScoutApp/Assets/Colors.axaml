@@ -1,10 +1,9 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <SolidColorBrush x:Key="black" Color="#000000" />
     <SolidColorBrush x:Key="white" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="background" Color="#021C2C" />
+    <SolidColorBrush x:Key="background" Color="#021A29" />
     <SolidColorBrush x:Key="secondary" Color="#03263A" />
     <SolidColorBrush x:Key="tertiary" Color="#D1CAC3" />
-    <SolidColorBrush x:Key="headingblue" Color="#183D50" />
     <SolidColorBrush x:Key="orange" Color="#FF5722" />
     <SolidColorBrush x:Key="error" Color="#F2110C" />
     <SolidColorBrush x:Key="green" Color="#1FA659" />
